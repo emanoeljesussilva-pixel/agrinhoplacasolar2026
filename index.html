@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVida • Sustentabilidade em Ação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary: #10b981;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+
+        .section-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(16 185 129 / 0.2), 0 8px 10px -6px rgb(16 185 129 / 0.2);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #10b981;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100">
+    <!-- Navbar -->
+    <nav class="bg-zinc-900 border-b border-zinc-800 fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-500 rounded-2xl flex items-center justify-center text-2xl">🌱</div>
+                <div>
+                    <span class="text-2xl font-bold heading-font tracking-tight">EcoVida</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#inicio" class="nav-link text-zinc-300 hover:text-white">Início</a>
+                <a href="#sobre" class="nav-link text-zinc-300 hover:text-white">Sobre</a>
+                <a href="#impacto" class="nav-link text-zinc-300 hover:text-white">Impacto</a>
+                <a href="#dicas" class="nav-link text-zinc-300 hover:text-white">Dicas</a>
+                <a href="#acoes" class="nav-link text-zinc-300 hover:text-white">Ações</a>
+            </div>
+            
+            <a href="#contato" 
+               class="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 transition-colors rounded-full text-sm font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Participe</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 py-24 md:py-32">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-sm mb-6">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="font-medium">Juntos pelo planeta</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold heading-font leading-tight mb-6">
+                    Um futuro <span class="text-emerald-400">sustentável</span> começa hoje
+                </h1>
+                
+                <p class="text-xl text-zinc-300 mb-10 max-w-md">
+                    Conheça ações práticas, dados reais e iniciativas que estão transformando o mundo para melhor.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#acoes" 
+                       class="px-8 py-4 bg-emerald-600 hover:bg-emerald-500 transition-all rounded-2xl font-semibold text-lg flex items-center gap-3 group">
+                        Ver ações
+                        <i class="fa-solid fa-arrow-right group-active:translate-x-1 transition"></i>
+                    </a>
+                    
+                    <a href="#impacto" 
+                       class="px-8 py-4 border border-zinc-400 hover:border-white transition-all rounded-2xl font-medium text-lg">
+                        Conheça o impacto
+                    </a>
+                </div>
+                
+                <div class="mt-16 flex items-center gap-8 text-sm">
+                    <div class="flex -space-x-4">
+                        <div class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-zinc-900 flex items-center justify-center text-xs">🌍</div>
+                        <div class="w-8 h-8 rounded-full bg-teal-600 border-2 border-zinc-900 flex items-center justify-center text-xs">🌱</div>
+                        <div class="w-8 h-8 rounded-full bg-cyan-600 border-2 border-zinc-900 flex items-center justify-center text-xs">♻️</div>
+                    </div>
+                    <p class="text-zinc-400">+12.450 pessoas já agindo</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 hidden md:flex flex-col items-center gap-2 text-xs tracking-widest">
+            <span>ROLE PARA BAIXO</span>
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-zinc-400 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="section-bg py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-emerald-400 uppercase tracking-widest text-sm font-medium">Nossa missão</span>
+                    <h2 class="text-5xl font-bold heading-font mt-3 mb-6 leading-tight">
+                        Construindo um mundo mais consciente
+                    </h2>
+                    <div class="prose prose-invert max-w-none text-zinc-300">
+                        <p class="text-lg">
+                            A EcoVida é uma plataforma dedicada a promover a sustentabilidade através de educação, 
+                            ações concretas e conexão entre pessoas que querem fazer a diferença.
+                        </p>
+                        <p>
+                            Acreditamos que pequenas mudanças diárias, quando multiplicadas por milhões, 
+                            podem reverter os danos causados ao nosso planeta.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-12 grid grid-cols-3 gap-6">
+                        <div>
+                            <div class="stat-number">87%</div>
+                            <p class="text-sm text-zinc-400 mt-1">redução de plásticos</p>
+                        </div>
+                        <div>
+                            <div class="stat-number">2.4M</div>
+                            <p class="text-sm text-zinc-400 mt-1">árvores plantadas</p>
+                        </div>
+                        <div>
+                            <div class="stat-number">64</div>
+                            <p class="text-sm text-zinc-400 mt-1">países impactados</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="aspect-video bg-zinc-800 rounded-3xl overflow-hidden border border-zinc-700">
+                        <img src="https://picsum.photos/id/1016/800/600" alt="Floresta preservada" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-zinc-900 p-6 rounded-3xl border border-emerald-900 max-w-[240px]">
+                        <div class="flex gap-4 items-center">
+                            <i class="fa-solid fa-award text-4xl text-emerald-400"></i>
+                            <div>
+                                <p class="font-semibold">Prêmio de Sustentabilidade 2025</p>
+                                <p class="text-emerald-400 text-sm">Melhor iniciativa educacional</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impacto -->
+    <section id="impacto" class="py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="px-4 py-2 bg-emerald-900/50 text-emerald-300 rounded-full text-sm">Dados reais</span>
+                <h2 class="text-5xl font-bold heading-font mt-6">O que estamos mudando</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">🌡️</div>
+                    <h3 class="text-2xl font-semibold mb-3">Redução de CO₂</h3>
+                    <p class="text-5xl font-bold text-emerald-400 mb-2">184k</p>
+                    <p class="text-zinc-400">toneladas de carbono evitadas em 2025</p>
+                    <div class="h-2 bg-zinc-800 rounded-full mt-8 overflow-hidden">
+                        <div class="h-2 w-[73%] bg-emerald-500 rounded-full"></div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-sky-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">♻️</div>
+                    <h3 class="text-2xl font-semibold mb-3">Reciclagem</h3>
+                    <p class="text-5xl font-bold text-sky-400 mb-2">2.8M</p>
+                    <p class="text-zinc-400">kg de resíduos reciclados pela comunidade</p>
+                    <div class="h-2 bg-zinc-800 rounded-full mt-8 overflow-hidden">
+                        <div class="h-2 w-[91%] bg-sky-500 rounded-full"></div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-amber-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6">🌳</div>
+                    <h3 class="text-2xl font-semibold mb-3">Biodiversidade</h3>
+                    <p class="text-5xl font-bold text-amber-400 mb-2">41k</p>
+                    <p class="text-zinc-400">hectares de floresta protegidos</p>
+                    <div class="h-2 bg-zinc-800 rounded-full mt-8 overflow-hidden">
+                        <div class="h-2 w-[65%] bg-amber-500 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dicas Práticas -->
+    <section id="dicas" class="py-24 section-bg">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold heading-font">Dicas simples para começar</h2>
+                <p class="text-zinc-400 mt-4 max-w-md mx-auto">Pequenas ações que geram grande impacto</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-zinc-900/70 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-6">🛍️</div>
+                    <h3 class="font-semibold text-xl mb-3">Consumo consciente</h3>
+                    <ul class="space-y-3 text-zinc-300">
+                        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">•</span> Leve sua sacola reutilizável</li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">•</span> Prefira produtos locais e de estação</li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">•</span> Evite embalagens descartáveis</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-zinc-900/70 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-6">💧</div>
+                    <h3 class="font-semibold text-xl mb-3">Economia de recursos</h3>
+                    <ul class="space-y-3 text-zinc-300">
+                        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">•</span> Tome banhos de no máximo 5 minutos</li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">•</span> Desligue aparelhos da tomada</li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">•</span> Use lâmpadas LED</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-zinc-900/70 border border-zinc-800 rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-6">🚲</div>
+                    <h3 class="font-semibold text-xl mb-3">Mobilidade sustentável</h3>
+                    <ul class="space-y-3 text-zinc-300">
+                        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">•</span> Ande de bicicleta ou a pé quando possível</li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">•</span> Utilize transporte público</li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-400 mt-1">•</span> Caronas solidárias</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ações -->
+    <section id="acoes" class="py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-5xl font-bold heading-font">Ações que você pode fazer agora</h2>
+                    <p class="text-zinc-400 mt-3">Participe e marque como concluído</p>
+                </div>
+                <button onclick="alert('Em um site real, isso abriria um formulário de cadastro!')" 
+                        class="mt-6 md:mt-0 px-6 py-3 border border-emerald-600 hover:bg-emerald-950 rounded-2xl text-emerald-400 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-plus"></i>
+                    Criar nova ação
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="acoes-container">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-24 bg-gradient-to-br from-emerald-900 to-teal-900">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <h2 class="text-5xl md:text-6xl font-bold heading-font mb-6">Pronto para fazer parte da mudança?</h2>
+            <p class="text-xl text-emerald-100 mb-10">Junte-se a milhares de pessoas que estão construindo um futuro mais verde.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="subscribe()" 
+                        class="px-10 py-5 bg-white text-zinc-900 rounded-3xl font-semibold text-lg hover:scale-105 transition">
+                    Quero participar agora
+                </button>
+                <a href="#contato" 
+                   class="px-10 py-5 border border-white/70 hover:bg-white/10 rounded-3xl font-medium text-lg transition">
+                    Saiba mais
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-16 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-10">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-9 h-9 bg-emerald-500 rounded-2xl flex items-center justify-center text-2xl">🌱</div>
+                        <span class="text-2xl font-bold heading-font">EcoVida</span>
+                    </div>
+                    <p class="text-zinc-500 text-sm">Educando, agindo e inspirando para um planeta melhor.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Navegação</h4>
+                    <div class="space-y-2 text-sm text-zinc-400">
+                        <a href="#" class="block hover:text-white">Início</a>
+                        <a href="#" class="block hover:text-white">Sobre nós</a>
+                        <a href="#" class="block hover:text-white">Projetos</a>
+                        <a href="#" class="block hover:text-white">Comunidade</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Recursos</h4>
+                    <div class="space-y-2 text-sm text-zinc-400">
+                        <a href="#" class="block hover:text-white">Dicas diárias</a>
+                        <a href="#" class="block hover:text-white">Calculadora de pegada</a>
+                        <a href="#" class="block hover:text-white">Relatórios</a>
+                        <a href="#" class="block hover:text-white">Blog</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contato</h4>
+                    <div class="flex gap-4 text-2xl mb-6">
+                        <a href="#" class="hover:text-emerald-400"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-emerald-400"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-emerald-400"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                    <p class="text-xs text-zinc-500">© 2026 EcoVida. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        
+        // Ações dinâmicas
+        const acoes = [
+            {
+                title: "Sem plásticos por 7 dias",
+                desc: "Evite o uso de plásticos descartáveis durante uma semana.",
+                progress: 65
+            },
+            {
+                title: "Plante uma árvore",
+                desc: "Participe de mutirões ou plante em casa.",
+                progress: 30
+            },
+            {
+                title: "Economize energia",
+                desc: "Reduza o consumo de eletricidade em 20%.",
+                progress: 80
+            }
+        ];
+        
+        function renderAcoes() {
+            const container = document.getElementById('acoes-container');
+            container.innerHTML = '';
+            
+            acoes.forEach((acao, index) => {
+                const card = document.createElement('div');
+                card.className = `bg-zinc-900 border border-zinc-800 rounded-3xl p-7 card-hover cursor-pointer`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl">🌍</div>
+                        <span class="text-xs font-mono bg-zinc-800 px-3 py-1 rounded-full">${acao.progress}%</span>
+                    </div>
+                    <h3 class="font-semibold text-xl mb-2">${acao.title}</h3>
+                    <p class="text-zinc-400 text-sm mb-8">${acao.desc}</p>
+                    
+                    <div class="relative h-2 bg-zinc-800 rounded-full overflow-hidden">
+                        <div class="absolute left-0 top-0 h-full bg-emerald-500 transition-all" 
+                             style="width: ${acao.progress}%"></div>
+                    </div>
+                    
+                    <button onclick="completarAcao(${index}); event.stopImmediatePropagation()" 
+                            class="mt-6 w-full py-3 text-sm font-medium border border-emerald-700 hover:bg-emerald-900 rounded-2xl transition">
+                        Marcar como feito
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        function completarAcao(index) {
+            acoes[index].progress = Math.min(100, acoes[index].progress + 25);
+            renderAcoes();
+            
+            const notif = document.createElement('div');
+            notif.className = "fixed bottom-6 right-6 bg-emerald-600 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 z-50";
+            notif.innerHTML = `✅ Ação atualizada!`;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => notif.remove(), 2500);
+        }
+        
+        function subscribe() {
+            alert("🎉 Obrigado! Em um site real, você seria redirecionado para o formulário de inscrição.");
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Mobile menu (simples)
+        console.log('%c✅ Site de Sustentabilidade carregado com sucesso!', 'color:#10b981; font-size:14px');
+        
+        // Inicializa
+        window.onload = function() {
+            renderAcoes();
+        };
+    </script>
+</body>
+</html>
